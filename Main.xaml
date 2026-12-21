@@ -1,0 +1,36 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="GreenRelay" Width="416" SizeToContent="Height" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Background="#F4F8F6" FontFamily="Segoe UI" Foreground="#102C35" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#102C35"/><Setter Property="Background" Value="#E2EEEA"/><Setter Property="Padding" Value="14,10"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="10" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".83"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger></Style.Triggers>
+  </Style>
+ </Window.Resources>
+ <StackPanel Name="Panel" Background="#F4F8F6">
+  <Grid Background="#102C35" Height="140">
+   <Canvas ClipToBounds="True">
+    <Path Data="M 235 146 L 287 94 H 345 L 412 27 M 278 157 L 321 114 H 355 L 422 47 M 321 165 L 355 131 H 368 L 419 80" Stroke="#22505A" StrokeThickness="2"/>
+    <Ellipse Canvas.Left="339" Canvas.Top="88" Width="12" Height="12" Fill="#FF875F"/>
+    <Ellipse Canvas.Left="350" Canvas.Top="109" Width="10" Height="10" Fill="#73F2BC"/>
+   </Canvas>
+   <Image Name="Logo" Width="100" Height="100" HorizontalAlignment="Left" Margin="12,0,0,0"/>
+   <StackPanel VerticalAlignment="Center" Margin="119,0,0,5">
+    <TextBlock Text="GreenRelay" Foreground="White" FontSize="32" FontWeight="Bold"/>
+    <TextBlock Text="WireGuard + Proxy" Foreground="#A1DACC" FontSize="15" Margin="2,2,0,0"/>
+   </StackPanel>
+  </Grid>
+  <StackPanel Margin="25,22,25,20">
+   <DockPanel><Ellipse Name="Dot" Width="11" Height="11" Margin="0,3,10,0"/><TextBlock Name="State" FontSize="23" FontWeight="SemiBold"/></DockPanel>
+   <TextBlock Name="Hint" TextWrapping="Wrap" FontSize="14" Foreground="#48646A" Margin="0,6,0,17" MinHeight="38"/>
+   <Button Name="Power" Height="46" FontSize="16"/>
+   <Button Name="Import" Content="Paste configs" Height="40" Margin="0,9,0,0"/><Border BorderBrush="#CBDCD7" BorderThickness="0,1,0,1" Margin="0,21,0,16" Padding="0,15">
+    <Grid>
+     <StackPanel Width="195" HorizontalAlignment="Left"><TextBlock Text="WireGuard tunnel" FontSize="13" Foreground="#48646A"/><TextBlock Name="Tunnel" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/></StackPanel>
+     <Button Name="OpenWG" HorizontalAlignment="Right" Content="Open WireGuard" VerticalAlignment="Center"/>
+    </Grid>
+   </Border>
+   <CheckBox Name="Auto" Content="Start the bridge when I sign in" FontSize="14" VerticalContentAlignment="Center" Cursor="Hand"/>
+   <DockPanel Margin="0,19,0,0"><Button Name="Setup" Background="Transparent" Padding="0,4" Foreground="#09644F" Content="Bridge settings"/><Button Name="Restore" Content="Restore previous" Foreground="#09644F" Background="Transparent" Padding="10,4" Visibility="Collapsed"/><TextBlock Text="v1.0.0" Foreground="#5F797B" VerticalAlignment="Center" HorizontalAlignment="Right"/></DockPanel>
+  </StackPanel>
+ </StackPanel>
+</Window>

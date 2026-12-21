@@ -1,0 +1,17 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="GreenRelay  /  Paste configs" Width="490" SizeToContent="Height" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#F4F8F6" FontFamily="Segoe UI" Foreground="#102C35" UseLayoutRounding="True">
+ <StackPanel Margin="24,19,24,24">
+  <TextBlock Text="Build a WireGuard profile" FontSize="23" FontWeight="SemiBold"/>
+  <TextBlock Text="Paste one HTTPS subscription, a Base64 list, or one link per line." TextWrapping="Wrap" FontSize="14" Foreground="#48646A" Margin="0,6,0,9"/>
+  <TextBox Name="Links" Height="111" Padding="9" FontFamily="Consolas" AcceptsReturn="True" SpellCheck.IsEnabled="False" IsUndoEnabled="False" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" BorderBrush="#9EC1B7" MaxLength="1048576"/>
+  <TextBlock Text="VLESS (WebSocket + TLS)  ·  Shadowsocks" Foreground="#48646A" FontSize="13" Margin="0,6,0,17"/>
+  <TextBlock Text="Extra proxy for ChatGPT" FontSize="16" FontWeight="SemiBold"/>
+  <ComboBox Name="Mode" Margin="0,8,0,7" FontSize="14" Padding="8,6">
+   <ComboBoxItem Content="Off — use the imported nodes only"/>
+   <ComboBoxItem Content="Reuse my existing Shadowsocks relays"/>
+   <ComboBoxItem Content="Paste a separate ss:// link"/>
+  </ComboBox>
+  <TextBox Name="Extra" Padding="8" FontFamily="Consolas" Visibility="Collapsed" IsUndoEnabled="False" MaxLength="8192"/>
+  <TextBlock Name="Info" TextWrapping="Wrap" MinHeight="44" FontSize="13" Margin="0,10,0,14" Foreground="#48646A" Text="Checks contact Google and, for extra relays, ChatGPT. Use trusted links only. Keep the .conf private."/>
+  <Button Name="Check" Content="Check configs" FontSize="15" Background="#116B56" Foreground="White" FontWeight="SemiBold" Padding="10" Cursor="Hand" BorderThickness="0"/>
+ </StackPanel>
+</Window>
